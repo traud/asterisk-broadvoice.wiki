@@ -5,12 +5,14 @@ sudo apt install build-essential
 unzip -qq ./BroadVoice32OpenSource.v1.2.zip
 cd ./BroadVoice32/FloatingPoint/
 patch -p0 <~/Downloads/bv32_library.patch
-sudo cp -R ./bvcommon /usr/local/include/
-sudo cp -R ./bv32 /usr/local/include/
+sudo mkdir /usr/local/include/bvcommon
+sudo cp -R ./bvcommon/*.h /usr/local/include/bvcommon/
+sudo mkdir /usr/local/include/bv32
+sudo cp -R ./bv32/*.h /usr/local/include/bv32/
 cd ./Linux/
 patch -p0 <~/Downloads/bv32_makefile.patch
 make
-sudo cp ./bv32.so /usr/local/lib/
+sudo cp ./libbv32.so /usr/local/lib/
 sudo ldconfig
 ```
 Baresip [removed](https://github.com/baresip/baresip/commit/5c3051ca7df1e3c9334bd0776d314fa47d1247c3) BV32 with release 0.6.5. You could reverse that change, use its [parent commit](https://github.com/baresip/baresip/blob/f4c9ce6da13df1812b334390c3aaefb5da4820a9/modules/bv32/bv32.c), or go for the source code of [release 0.6.4](https://github.com/baresip/baresip/releases/tag/v0.6.4). Instead, the following steps assume Ubuntu 20.04 LTS (focal) and its [provided](https://packages.ubuntu.com/source/focal/baresip) Baresip, which is based on release 0.6.1.
